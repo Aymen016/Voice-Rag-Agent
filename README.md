@@ -207,6 +207,7 @@ On free tiers, add a pause between eval turns if you see rate limits: `EVAL_PAUS
 - **Very slow turns with gpt-oss:** the backend sends `reasoning_effort: low` for gpt-oss models by default. Set `LLM_REASONING_EFFORT=medium` for more careful (slower) answers, or `none` for providers that reject the parameter.
 - **A model name was retired:** pick any current tool-calling model from your provider's model list and set `LLM_MODEL`.
 - **Edited the docs:** the index rebuilds automatically on the next start (fingerprint changes).
+- **`npm install` fails on Linux with "Failed to download the binaries: 404" (onnxruntime-node):** the package tries to fetch a CUDA build. Skip it with `npm install --onnxruntime-node-install-cuda=skip` in `backend/`; the CPU build is all Nova needs.
 
 ## Limitations and next steps
 
