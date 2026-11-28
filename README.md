@@ -1,5 +1,7 @@
 # Nova: Voice-to-Voice Support Agent with RAG, Semantic Search and Agentic AI
 
+[![CI](https://github.com/Aymen016/Voice-Rag-Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Aymen016/Voice-Rag-Agent/actions/workflows/ci.yml)
+
 A web app where you **talk** to an AI support agent for *CloudNest*, a fictional cloud storage company. Nova listens through your microphone, understands the request, searches a knowledge base by meaning, calls tools (account lookup, refund calculator, service status, ticketing) across several steps when needed, and **speaks** a grounded answer back, with the source documents shown on screen.
 
 **Stack:** NestJS (API, agent, RAG) · Next.js 14 + React + Tailwind (voice UI) · local sentence embeddings (transformers.js) · any OpenAI-compatible LLM with tool calling (free Groq or Gemini key).
