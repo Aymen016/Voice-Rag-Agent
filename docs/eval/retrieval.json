@@ -1,0 +1,781 @@
+{
+  "n": 60,
+  "semanticDoc": {
+    "hit1": 0.8166666666666667,
+    "hit3": 1,
+    "mrr": 0.9
+  },
+  "keywordDoc": {
+    "hit1": 0.5166666666666667,
+    "hit3": 0.7166666666666667,
+    "mrr": 0.6535846560846561
+  },
+  "semanticSection": {
+    "hit1": 0.6833333333333333,
+    "hit3": 0.8333333333333334,
+    "mrr": 0.7834992784992785
+  },
+  "sectionVisibleToAgent": 0.8833333333333333,
+  "rows": [
+    {
+      "q": "How much is the team plan?",
+      "gold": [
+        "01-plans-and-pricing#Prices"
+      ],
+      "top": "01-plans-and-pricing > Prices",
+      "topScore": 0.398,
+      "goldScore": 0.398,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 2
+    },
+    {
+      "q": "Do charities get a cheaper price?",
+      "gold": [
+        "01-plans-and-pricing#Discounts and special pricing"
+      ],
+      "top": "01-plans-and-pricing > Discounts and special pricing",
+      "topScore": 0.459,
+      "goldScore": 0.459,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 2
+    },
+    {
+      "q": "Can I test the paid tier before putting in my card?",
+      "gold": [
+        "01-plans-and-pricing#Free trial"
+      ],
+      "top": "02-billing-and-payments > Accepted payment methods",
+      "topScore": 0.274,
+      "goldScore": 0.269,
+      "docRank": 2,
+      "sectionRank": 2,
+      "kwRank": 6
+    },
+    {
+      "q": "Is there a pay-once, own-it-forever option?",
+      "gold": [
+        "01-plans-and-pricing#Discounts and special pricing"
+      ],
+      "top": "01-plans-and-pricing > Free trial",
+      "topScore": 0.387,
+      "goldScore": 0.325,
+      "docRank": 1,
+      "sectionRank": 7,
+      "kwRank": 6
+    },
+    {
+      "q": "If I move to a bigger plan halfway through the month, what do I pay?",
+      "gold": [
+        "01-plans-and-pricing#Upgrading and downgrading"
+      ],
+      "top": "01-plans-and-pricing > Prices",
+      "topScore": 0.457,
+      "goldScore": 0.337,
+      "docRank": 1,
+      "sectionRank": 4,
+      "kwRank": 2
+    },
+    {
+      "q": "What do I get without paying anything?",
+      "gold": [
+        "01-plans-and-pricing#Available plans"
+      ],
+      "top": "01-plans-and-pricing > Free trial",
+      "topScore": 0.222,
+      "goldScore": 0.183,
+      "docRank": 1,
+      "sectionRank": 11,
+      "kwRank": 3
+    },
+    {
+      "q": "How many people do we need at minimum for the company tier?",
+      "gold": [
+        "01-plans-and-pricing#Available plans"
+      ],
+      "top": "08-storage-limits-and-quotas > Business pooled storage",
+      "topScore": 0.391,
+      "goldScore": 0.311,
+      "docRank": 2,
+      "sectionRank": 2,
+      "kwRank": 4
+    },
+    {
+      "q": "I was billed two times this month",
+      "gold": [
+        "02-billing-and-payments#Duplicate or unexpected charges",
+        "03-refund-and-cancellation-policy#Duplicate charges"
+      ],
+      "top": "02-billing-and-payments > Duplicate or unexpected charges",
+      "topScore": 0.617,
+      "goldScore": 0.617,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 4
+    },
+    {
+      "q": "My card got declined, will I lose my files?",
+      "gold": [
+        "02-billing-and-payments#Failed payments"
+      ],
+      "top": "07-deleted-files-and-data-retention > Closing an account",
+      "topScore": 0.389,
+      "goldScore": 0.362,
+      "docRank": 3,
+      "sectionRank": 4,
+      "kwRank": 7
+    },
+    {
+      "q": "Can I pay with Bitcoin?",
+      "gold": [
+        "02-billing-and-payments#Accepted payment methods"
+      ],
+      "top": "02-billing-and-payments > Accepted payment methods",
+      "topScore": 0.402,
+      "goldScore": 0.402,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 2
+    },
+    {
+      "q": "On what date will you take money from me again?",
+      "gold": [
+        "02-billing-and-payments#Billing cycle"
+      ],
+      "top": "03-refund-and-cancellation-policy > Cooling-off period",
+      "topScore": 0.337,
+      "goldScore": 0.243,
+      "docRank": 3,
+      "sectionRank": 7,
+      "kwRank": 6
+    },
+    {
+      "q": "How do I swap the card you charge?",
+      "gold": [
+        "02-billing-and-payments#Updating payment details"
+      ],
+      "top": "02-billing-and-payments > Updating payment details",
+      "topScore": 0.473,
+      "goldScore": 0.473,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "Where can I download a receipt for my accountant?",
+      "gold": [
+        "02-billing-and-payments#Invoices and receipts"
+      ],
+      "top": "02-billing-and-payments > Invoices and receipts",
+      "topScore": 0.604,
+      "goldScore": 0.604,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 8
+    },
+    {
+      "q": "There's a charge on my statement I don't recognize",
+      "gold": [
+        "02-billing-and-payments#Duplicate or unexpected charges"
+      ],
+      "top": "02-billing-and-payments > Duplicate or unexpected charges",
+      "topScore": 0.395,
+      "goldScore": 0.395,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "Can my company pay by wire instead of card?",
+      "gold": [
+        "02-billing-and-payments#Accepted payment methods"
+      ],
+      "top": "02-billing-and-payments > Updating payment details",
+      "topScore": 0.398,
+      "goldScore": 0.374,
+      "docRank": 1,
+      "sectionRank": 2,
+      "kwRank": 2
+    },
+    {
+      "q": "Can I get my money back if I am not happy with the service?",
+      "gold": [
+        "03-refund-and-cancellation-policy#Cooling-off period"
+      ],
+      "top": "03-refund-and-cancellation-policy > Service outages",
+      "topScore": 0.525,
+      "goldScore": 0.408,
+      "docRank": 1,
+      "sectionRank": 5,
+      "kwRank": 1
+    },
+    {
+      "q": "I paid for a whole year three weeks ago, can I get part of it back?",
+      "gold": [
+        "03-refund-and-cancellation-policy#Annual subscriptions after 14 days"
+      ],
+      "top": "03-refund-and-cancellation-policy > Annual subscriptions after 14 days",
+      "topScore": 0.481,
+      "goldScore": 0.481,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "I signed up month-to-month two months ago, can I be reimbursed?",
+      "gold": [
+        "03-refund-and-cancellation-policy#Monthly subscriptions after 14 days"
+      ],
+      "top": "03-refund-and-cancellation-policy > Annual subscriptions after 14 days",
+      "topScore": 0.603,
+      "goldScore": 0.552,
+      "docRank": 1,
+      "sectionRank": 2,
+      "kwRank": 1
+    },
+    {
+      "q": "You were down all day yesterday, do I get compensated?",
+      "gold": [
+        "03-refund-and-cancellation-policy#Service outages",
+        "09-support-and-service-levels#Uptime commitment"
+      ],
+      "top": "09-support-and-service-levels > Response time targets",
+      "topScore": 0.309,
+      "goldScore": 0.302,
+      "docRank": 1,
+      "sectionRank": 2,
+      "kwRank": 1
+    },
+    {
+      "q": "How long until the money shows up in my bank?",
+      "gold": [
+        "03-refund-and-cancellation-policy#How refunds are paid"
+      ],
+      "top": "03-refund-and-cancellation-policy > How refunds are paid",
+      "topScore": 0.356,
+      "goldScore": 0.356,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "How do I stop being charged going forward?",
+      "gold": [
+        "03-refund-and-cancellation-policy#Cancelling a subscription"
+      ],
+      "top": "02-billing-and-payments > Duplicate or unexpected charges",
+      "topScore": 0.306,
+      "goldScore": 0.216,
+      "docRank": 2,
+      "sectionRank": 6,
+      "kwRank": 1
+    },
+    {
+      "q": "Can you send my reimbursement to a different card?",
+      "gold": [
+        "03-refund-and-cancellation-policy#How refunds are paid"
+      ],
+      "top": "02-billing-and-payments > Updating payment details",
+      "topScore": 0.431,
+      "goldScore": 0.348,
+      "docRank": 2,
+      "sectionRank": 10,
+      "kwRank": 1
+    },
+    {
+      "q": "How do I stop strangers from getting into my account?",
+      "gold": [
+        "04-account-security#Two-step verification",
+        "04-account-security#Suspicious activity",
+        "04-account-security#Passwords"
+      ],
+      "top": "04-account-security > Suspicious activity",
+      "topScore": 0.42,
+      "goldScore": 0.42,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 2
+    },
+    {
+      "q": "I lost my phone with the authenticator app",
+      "gold": [
+        "04-account-security#Lost access to two-step verification"
+      ],
+      "top": "04-account-security > Lost access to two-step verification",
+      "topScore": 0.504,
+      "goldScore": 0.504,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "Can I get login codes by text message?",
+      "gold": [
+        "04-account-security#Two-step verification"
+      ],
+      "top": "04-account-security > Two-step verification",
+      "topScore": 0.403,
+      "goldScore": 0.403,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "I can't remember how to sign in",
+      "gold": [
+        "04-account-security#Forgotten password"
+      ],
+      "top": "04-account-security > Forgotten password",
+      "topScore": 0.525,
+      "goldScore": 0.525,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "Someone in another country logged into my account",
+      "gold": [
+        "04-account-security#Suspicious activity"
+      ],
+      "top": "04-account-security > Suspicious activity",
+      "topScore": 0.45,
+      "goldScore": 0.45,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 2
+    },
+    {
+      "q": "Can your employees read my documents?",
+      "gold": [
+        "04-account-security#Encryption",
+        "10-privacy-and-data-location#Who can access customer data"
+      ],
+      "top": "10-privacy-and-data-location > Who can access customer data",
+      "topScore": 0.5,
+      "goldScore": 0.5,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "How long does my new password need to be?",
+      "gold": [
+        "04-account-security#Passwords"
+      ],
+      "top": "04-account-security > Passwords",
+      "topScore": 0.568,
+      "goldScore": 0.568,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "My laptop changes are not appearing on my phone",
+      "gold": [
+        "05-sync-troubleshooting#Changes not showing on another device"
+      ],
+      "top": "05-sync-troubleshooting > Changes not showing on another device",
+      "topScore": 0.558,
+      "goldScore": 0.558,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "Two versions of the same document showed up",
+      "gold": [
+        "05-sync-troubleshooting#Conflicted copies"
+      ],
+      "top": "05-sync-troubleshooting > Conflicted copies",
+      "topScore": 0.475,
+      "goldScore": 0.475,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 4
+    },
+    {
+      "q": "An upload has been stuck at zero percent for an hour",
+      "gold": [
+        "05-sync-troubleshooting#Files stuck uploading"
+      ],
+      "top": "05-sync-troubleshooting > Files stuck uploading",
+      "topScore": 0.56,
+      "goldScore": 0.56,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 3
+    },
+    {
+      "q": "Where do I find the debug file support asked for?",
+      "gold": [
+        "05-sync-troubleshooting#Collecting logs for support"
+      ],
+      "top": "05-sync-troubleshooting > Collecting logs for support",
+      "topScore": 0.26,
+      "goldScore": 0.26,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "The phone app won't send my videos when I'm out of the house",
+      "gold": [
+        "05-sync-troubleshooting#First checks"
+      ],
+      "top": "05-sync-troubleshooting > First checks",
+      "topScore": 0.397,
+      "goldScore": 0.397,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "Can my friend see my folder without paying?",
+      "gold": [
+        "06-sharing-and-permissions#Inviting people"
+      ],
+      "top": "06-sharing-and-permissions > Inviting people",
+      "topScore": 0.464,
+      "goldScore": 0.464,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "Can I make a link that stops working after a week?",
+      "gold": [
+        "06-sharing-and-permissions#Share links"
+      ],
+      "top": "06-sharing-and-permissions > Share links",
+      "topScore": 0.397,
+      "goldScore": 0.397,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "I gave someone access by mistake, how do I take it back?",
+      "gold": [
+        "06-sharing-and-permissions#Revoking access"
+      ],
+      "top": "06-sharing-and-permissions > Revoking access",
+      "topScore": 0.476,
+      "goldScore": 0.476,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "An employee is leaving, how do we keep their files?",
+      "gold": [
+        "06-sharing-and-permissions#Transferring ownership"
+      ],
+      "top": "07-deleted-files-and-data-retention > Overview",
+      "topScore": 0.497,
+      "goldScore": 0.482,
+      "docRank": 2,
+      "sectionRank": 2,
+      "kwRank": 3
+    },
+    {
+      "q": "Can admins stop staff from sending files to outsiders?",
+      "gold": [
+        "06-sharing-and-permissions#Business sharing controls"
+      ],
+      "top": "10-privacy-and-data-location > Who can access customer data",
+      "topScore": 0.453,
+      "goldScore": 0.42,
+      "docRank": 2,
+      "sectionRank": 4,
+      "kwRank": 2
+    },
+    {
+      "q": "Whose space do the files in a folder I gave someone use up?",
+      "gold": [
+        "06-sharing-and-permissions#Inviting people",
+        "08-storage-limits-and-quotas#What counts toward storage"
+      ],
+      "top": "08-storage-limits-and-quotas > What counts toward storage",
+      "topScore": 0.551,
+      "goldScore": 0.551,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "What happens to stuff I throw away?",
+      "gold": [
+        "07-deleted-files-and-data-retention#Recycle Bin"
+      ],
+      "top": "07-deleted-files-and-data-retention > Recycle Bin",
+      "topScore": 0.559,
+      "goldScore": 0.559,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "Can I undo changes to a spreadsheet from last month?",
+      "gold": [
+        "07-deleted-files-and-data-retention#Version history"
+      ],
+      "top": "07-deleted-files-and-data-retention > Version history",
+      "topScore": 0.38,
+      "goldScore": 0.38,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 4
+    },
+    {
+      "q": "If I shut down my account, can I change my mind later?",
+      "gold": [
+        "07-deleted-files-and-data-retention#Closing an account"
+      ],
+      "top": "07-deleted-files-and-data-retention > Closing an account",
+      "topScore": 0.534,
+      "goldScore": 0.534,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "I haven't logged in for years, is my free account still there?",
+      "gold": [
+        "07-deleted-files-and-data-retention#Inactive Free accounts"
+      ],
+      "top": "07-deleted-files-and-data-retention > Inactive Free accounts",
+      "topScore": 0.536,
+      "goldScore": 0.536,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "How do I get a copy of everything I have stored?",
+      "gold": [
+        "07-deleted-files-and-data-retention#Exporting data"
+      ],
+      "top": "07-deleted-files-and-data-retention > Exporting data",
+      "topScore": 0.456,
+      "goldScore": 0.456,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 8
+    },
+    {
+      "q": "How big a video can I upload?",
+      "gold": [
+        "08-storage-limits-and-quotas#Maximum file size"
+      ],
+      "top": "08-storage-limits-and-quotas > Maximum file size",
+      "topScore": 0.686,
+      "goldScore": 0.686,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 8
+    },
+    {
+      "q": "What happens when I run out of space?",
+      "gold": [
+        "08-storage-limits-and-quotas#When the account is full",
+        "05-sync-troubleshooting#Account over quota"
+      ],
+      "top": "08-storage-limits-and-quotas > Overview",
+      "topScore": 0.337,
+      "goldScore": 0.294,
+      "docRank": 1,
+      "sectionRank": 3,
+      "kwRank": 1
+    },
+    {
+      "q": "Can I just buy an extra 500 gigs?",
+      "gold": [
+        "08-storage-limits-and-quotas#Adding more space"
+      ],
+      "top": "08-storage-limits-and-quotas > Adding more space",
+      "topScore": 0.477,
+      "goldScore": 0.477,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 8
+    },
+    {
+      "q": "Do old versions eat into my space?",
+      "gold": [
+        "08-storage-limits-and-quotas#What counts toward storage"
+      ],
+      "top": "07-deleted-files-and-data-retention > Version history",
+      "topScore": 0.346,
+      "goldScore": 0.277,
+      "docRank": 2,
+      "sectionRank": 4,
+      "kwRank": 1
+    },
+    {
+      "q": "Does our team share one big bucket of space?",
+      "gold": [
+        "08-storage-limits-and-quotas#Business pooled storage"
+      ],
+      "top": "08-storage-limits-and-quotas > Business pooled storage",
+      "topScore": 0.429,
+      "goldScore": 0.429,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 3
+    },
+    {
+      "q": "How fast will someone get back to me if I write in?",
+      "gold": [
+        "09-support-and-service-levels#Response time targets"
+      ],
+      "top": "09-support-and-service-levels > Response time targets",
+      "topScore": 0.382,
+      "goldScore": 0.382,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 9
+    },
+    {
+      "q": "Can I talk to a human on the phone?",
+      "gold": [
+        "09-support-and-service-levels#Support channels"
+      ],
+      "top": "09-support-and-service-levels > Support channels",
+      "topScore": 0.332,
+      "goldScore": 0.332,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "How much downtime do you promise not to exceed?",
+      "gold": [
+        "09-support-and-service-levels#Uptime commitment"
+      ],
+      "top": "09-support-and-service-levels > Uptime commitment",
+      "topScore": 0.478,
+      "goldScore": 0.478,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 9
+    },
+    {
+      "q": "When do you take the service down for upgrades?",
+      "gold": [
+        "09-support-and-service-levels#Status page"
+      ],
+      "top": "01-plans-and-pricing > Upgrading and downgrading",
+      "topScore": 0.529,
+      "goldScore": 0.453,
+      "docRank": 2,
+      "sectionRank": 2,
+      "kwRank": 6
+    },
+    {
+      "q": "Nobody on my team can open anything, how urgent is that for you?",
+      "gold": [
+        "09-support-and-service-levels#Ticket priorities",
+        "09-support-and-service-levels#Response time targets"
+      ],
+      "top": "09-support-and-service-levels > Ticket priorities",
+      "topScore": 0.347,
+      "goldScore": 0.347,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "Is my stuff kept in Europe?",
+      "gold": [
+        "10-privacy-and-data-location#Data centers"
+      ],
+      "top": "10-privacy-and-data-location > Data centers",
+      "topScore": 0.348,
+      "goldScore": 0.348,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 10
+    },
+    {
+      "q": "Can I move my data over to America?",
+      "gold": [
+        "10-privacy-and-data-location#Data centers"
+      ],
+      "top": "10-privacy-and-data-location > Data centers",
+      "topScore": 0.5,
+      "goldScore": 0.5,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    },
+    {
+      "q": "Do you feed my files into AI training?",
+      "gold": [
+        "10-privacy-and-data-location#Who can access customer data"
+      ],
+      "top": "10-privacy-and-data-location > Who can access customer data",
+      "topScore": 0.319,
+      "goldScore": 0.319,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 4
+    },
+    {
+      "q": "How do I ask you to erase what you know about me?",
+      "gold": [
+        "10-privacy-and-data-location#Privacy requests"
+      ],
+      "top": "07-deleted-files-and-data-retention > Overview",
+      "topScore": 0.229,
+      "goldScore": 0.207,
+      "docRank": 3,
+      "sectionRank": 3,
+      "kwRank": 1
+    },
+    {
+      "q": "Do you follow the EU data protection rules?",
+      "gold": [
+        "10-privacy-and-data-location#Compliance"
+      ],
+      "top": "10-privacy-and-data-location > Compliance",
+      "topScore": 0.449,
+      "goldScore": 0.449,
+      "docRank": 1,
+      "sectionRank": 1,
+      "kwRank": 1
+    }
+  ],
+  "outOfScope": [
+    {
+      "q": "Do you have a student discount?",
+      "top": "01-plans-and-pricing > Discounts and special pricing",
+      "score": 0.362
+    },
+    {
+      "q": "What is the weather in Lahore today?",
+      "top": "09-support-and-service-levels > Status page",
+      "score": 0.153
+    },
+    {
+      "q": "Is there an Android home-screen widget?",
+      "top": "01-plans-and-pricing > Available plans",
+      "score": 0.184
+    },
+    {
+      "q": "Is there a desktop app for Linux?",
+      "top": "06-sharing-and-permissions > Overview",
+      "score": 0.152
+    },
+    {
+      "q": "Can I connect my account to Slack?",
+      "top": "01-plans-and-pricing > Free trial",
+      "score": 0.27
+    },
+    {
+      "q": "What is your stock price?",
+      "top": "01-plans-and-pricing > Prices",
+      "score": 0.223
+    }
+  ]
+}

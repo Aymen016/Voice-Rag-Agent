@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '@/lib/api';
+import { recordVoiceTurn, type VoiceTurnLatency } from '@/lib/latency';
 import type { AgentStatus, Turn } from '@/lib/types';
 import { useSpeechRecognition } from './useSpeechRecognition';
 import { useSpeechSynthesis } from './useSpeechSynthesis';
@@ -93,7 +94,7 @@ export function useVoiceAgent() {
   }, []);
 
   const send = useCallback(
-    async (raw: string) => {
+    async (raw: string, sttMs?: number) => {
       const text = raw.trim();
       if (!text || busyRef.current) return;
       busyRef.current = true;
@@ -104,8 +105,11 @@ export function useVoiceAgent() {
       setProcessing(true);
 
       let speakText = '';
+      let latency: VoiceTurnLatency | null = null;
+      const sentAt = performance.now();
       try {
         const res = await api.chat(sessionRef.current, text);
+        latency = { at: new Date().toISOString(), sttMs, roundTripMs: Math.round(performance.now() - sentAt), server: res.timings };
         if (res.sessionId !== sessionRef.current) {
           sessionRef.current = res.sessionId;
           setSessionId(res.sessionId);
@@ -125,8 +129,18 @@ export function useVoiceAgent() {
       const afterSpeech = () => {
         if (handsFreeRef.current) listenRef.current();
       };
-      if (autoSpeakRef.current) tts.speak(speakText, afterSpeech);
-      else afterSpeech();
+      const receivedAt = performance.now();
+      if (autoSpeakRef.current && latency) {
+        const l = latency;
+        tts.speak(speakText, afterSpeech, () => {
+          l.ttsStartMs = Math.round(performance.now() - receivedAt);
+          recordVoiceTurn(l);
+        });
+      } else {
+        if (latency) recordVoiceTurn(latency);
+        if (autoSpeakRef.current) tts.speak(speakText, afterSpeech);
+        else afterSpeech();
+      }
     },
     [tts],
   );
@@ -135,8 +149,8 @@ export function useVoiceAgent() {
     if (busyRef.current) return;
     tts.cancel(); // barge-in
     setError(null);
-    stt.start((text) => {
-      if (text) void send(text);
+    stt.start((text, sttMs) => {
+      if (text) void send(text, sttMs);
       // Silence in hands-free mode ends the loop instead of spinning forever.
       else if (handsFreeRef.current) setHandsFree(false);
     });

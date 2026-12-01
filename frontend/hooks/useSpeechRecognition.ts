@@ -35,7 +35,8 @@ export function useSpeechRecognition({ lang = 'en-US', silenceMs = 1500, noSpeec
   const finalRef = useRef('');
   const interimRef = useRef('');
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const onDoneRef = useRef<((text: string) => void) | null>(null);
+  const onDoneRef = useRef<((text: string, sttMs?: number) => void) | null>(null);
+  const lastResultAtRef = useRef(0);
 
   useEffect(() => {
     const w = window as any;
@@ -77,7 +78,8 @@ export function useSpeechRecognition({ lang = 'en-US', silenceMs = 1500, noSpeec
   }, []);
 
   const start = useCallback(
-    (onDone: (text: string) => void) => {
+    /** onDone gets the transcript and, if anything was heard, ms from the last recognized speech to the final text. */
+    (onDone: (text: string, sttMs?: number) => void) => {
       const w = window as any;
       const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
       if (!Ctor) {
@@ -99,6 +101,7 @@ export function useSpeechRecognition({ lang = 'en-US', silenceMs = 1500, noSpeec
       finalRef.current = '';
       interimRef.current = '';
       onDoneRef.current = onDone;
+      lastResultAtRef.current = 0;
       setInterim('');
       setError(null);
 
@@ -125,6 +128,7 @@ export function useSpeechRecognition({ lang = 'en-US', silenceMs = 1500, noSpeec
           else live += r[0].transcript;
         }
         interimRef.current = live;
+        lastResultAtRef.current = performance.now();
         setInterim(`${finalRef.current}${live}`.trim());
         arm(silenceMs);
       };
@@ -139,7 +143,7 @@ export function useSpeechRecognition({ lang = 'en-US', silenceMs = 1500, noSpeec
         setInterim('');
         const cb = onDoneRef.current;
         onDoneRef.current = null;
-        cb?.(text);
+        cb?.(text, lastResultAtRef.current ? performance.now() - lastResultAtRef.current : undefined);
       };
 
       recRef.current = rec;

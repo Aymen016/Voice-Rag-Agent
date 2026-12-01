@@ -35,8 +35,9 @@ Everything runs on free tiers. Embeddings run locally and need no key at all.
 4. **Optional: check quality** (see [Testing and evaluation](#testing-and-evaluation))
    ```bash
    npm test                 # 44 offline checks, no key needed
-   npm run eval:retrieval   # semantic search vs keyword baseline
+   npm run eval:retrieval   # semantic search vs keyword baseline (60 questions)
    npm run eval:agent       # real conversations against the real LLM
+   npm run eval:latency     # p50 / p90 per pipeline stage against the real LLM
    ```
 
 <details>
@@ -103,7 +104,7 @@ Numbers 1 to 8 follow one voice turn. A PNG version is in `docs/architecture.png
 | Grounded answers + sources | Prompt rules + `[S#]` citations mapped to chunks, shown as expandable source chips with scores |
 | Unsupported questions | `assessment` from the search tool, re-query rule, "missing is not the same as no" prompt rule, verifier flags unsupported claims, "Not covered" / "Partly supported" badges |
 | Semantic search, ranked with scores | `KbService.search` (cosine similarity on sentence embeddings); `GET /api/kb/search`; "Semantic search" tab in the UI |
-| Different wording still matches | Demo scenarios 2 and 6; `npm run eval:retrieval` compares against a keyword baseline on 15 paraphrased questions |
+| Different wording still matches | Demo scenarios 2 and 6; `npm run eval:retrieval` compares against a keyword baseline on 60 paraphrased questions |
 | Intent recognition | Analyzer step (visible in the trace) + the model's own tool choice |
 | ≥ 2 tools | 5 tools in `backend/src/tools/tool.registry.ts` |
 | Multi-step execution | Up to 6 LLM ↔ tool rounds per turn; scenario 3 uses 3 to 4 tool calls |
@@ -185,15 +186,102 @@ Three layers, from cheapest to most realistic:
 | Command | Needs a key? | What it checks |
 |---|---|---|
 | `npm test` | No | 44 offline checks: text clean-up (citations, speech), every tool and refund rule against the mock CRM, and full agent turns driven by a scripted fake LLM: multi-step tool order, verifier attribution, overclaim detection, memory compaction, caller switching, analyzer failure, step cap, concurrent-turn serialization, failed-turn recording, the account and ticket guards, and the rate limiter |
-| `npm run eval:retrieval` | No | 16 paraphrased questions: hit@1, hit@3 and MRR for semantic search vs a keyword baseline, plus scores for unanswerable questions |
-| `npm run eval:agent` | Yes | 9 scripted conversations (13 turns) against the real LLM: required/forbidden tools, grounding status, key facts in the reply, and things that must not happen (re-asking for a known email, overclaiming, answering for the wrong caller). Prints pass rate and p50/p90 latency |
+| `npm run eval:retrieval` | No | 60 paraphrased questions (6 per document) with the expected section for each: document-level hit@1, hit@3 and MRR for semantic search vs a keyword baseline, section-level accuracy, the worst cases, and scores for 6 unanswerable questions |
+| `npm run eval:agent` | Yes | 9 scripted conversations (12 turns) against the real LLM: required/forbidden tools, grounding status, key facts in the reply, and things that must not happen (re-asking for a known email, overclaiming, answering for the wrong caller). Prints pass rate and p50/p90 latency |
+| `npm run eval:latency` | Yes | A fixed mix of 10 turns (knowledge, account, troubleshooting, unanswerable, out of scope, a 3-turn follow-up conversation), repeated `EVAL_ROUNDS` times (default 3). Prints p50/p90 for the whole turn and for each server stage |
 
-Retrieval results on the sample knowledge base (15 paraphrased questions, all-MiniLM-L6-v2):
+### Retrieval results
+
+60 paraphrased questions on the sample knowledge base, all-MiniLM-L6-v2. The wording deliberately avoids the documents' own terms ("take money from me again" for a renewal date, "throw away" for the Recycle Bin). When two sections both answer a question, either one counts. Raw results are in [docs/eval/retrieval.json](docs/eval/retrieval.json).
 
 |  | hit@1 | hit@3 | MRR |
 |---|---|---|---|
-| Semantic search | 0.93 | 1.00 | 0.96 |
-| Keyword baseline | 0.33 | 0.53 | 0.52 |
+| Semantic search, right **document** | 0.82 | 1.00 | 0.90 |
+| Keyword baseline, right **document** | 0.52 | 0.72 | 0.65 |
+| Semantic search, right **section** | 0.68 | 0.83 | 0.78 |
+
+The section-level row is the strict one, because the agent cites sections, not documents. The agent sees the top 4 passages that score at least 0.25, and those include the right section for **53 of 60** questions (0.88).
+
+An earlier version of this eval had 16 questions and checked only the document. It reported hit@1 = 0.93. That number held up only on the easier wording, and it hid section-level misses (see case 6 below).
+
+### Latency
+
+`npm run eval:latency` times every server stage of each turn, using `timings` on the `/api/agent/chat` response:
+
+| Stage | Where it runs | What is measured |
+|---|---|---|
+| STT | Browser | Last recognized speech to final transcript (mostly the 1.5 s silence timer) |
+| Analyze | Server, LLM | Intent and query-rewrite call |
+| Agent loop | Server, LLM | Every LLM call in the tool loop, including writing the answer |
+| Retrieval | Server, local | `search_knowledge_base`: query embedding plus vector search |
+| Other tools | Server, local | Account lookup, refund calculator, service status, tickets |
+| Verify | Server, LLM | Grounding check (skipped when the knowledge base wasn't used) |
+| TTS | Browser | Reply received to first audio |
+
+STT and TTS run in the browser, so the backend can't see them. After a few spoken turns in the app, run `novaLatency()` in the browser console. It prints p50 and p90 for STT, network plus server, TTS and the perceived total (end of speech to first audio).
+
+**Results:** 30 turns (3 rounds of 10), `openai/gpt-oss-120b` on the Groq free tier, `reasoning_effort: low`, 0 errors. Raw data is in [docs/eval/latency.json](docs/eval/latency.json).
+
+| Stage | p50 | p90 | Share of mean turn |
+|---|---|---|---|
+| **Total server turn** | **21.3 s** | **44.6 s** | |
+| Analyze (LLM) | 0.94 s | 1.21 s | 4% |
+| Agent loop (LLM) | 18.8 s | 36.1 s | 86% |
+| Retrieval (embed + search) | 18 ms | 29 ms | 0% |
+| Other tools | 0 ms | 30 ms | 0% |
+| Verify (LLM) | 0.72 s | 7.2 s | 9% |
+
+| Turn type | n | p50 | p90 |
+|---|---|---|---|
+| Out of scope | 3 | 4.3 s | 9.5 s |
+| Troubleshooting | 3 | 15.5 s | 23.2 s |
+| Insufficient (declines) | 3 | 17.5 s | 20.7 s |
+| Follow-up | 6 | 21.1 s | 26.7 s |
+| Knowledge question | 9 | 23.6 s | 33.7 s |
+| Account (multi-tool, up to 6 LLM calls) | 6 | 44.6 s | 61.0 s |
+
+**What the numbers say.**
+- Retrieval and tools are not the bottleneck: local embedding plus exact search takes under 30 ms at p90.
+- The time goes to LLM calls, a median of 4 per turn and up to 6 for account turns.
+- The spread points to rate-limit waits, not to slow inference. The same refund question took 4.5 s in round 1 (two agent-loop calls, 1.5 s together) and 30.5 s in round 2. The analyzer, a small call, stays around 1 s on every turn, and the verifier swings between 0.3 s and 7.6 s.
+- That fits the free tier's tokens-per-minute cap, which the tool schemas and system prompt (sent on every call) fill quickly. The client's retry warnings weren't captured in this run, so this explanation is likely but not confirmed.
+- These are free-tier numbers. A paid tier, or the smaller `openai/gpt-oss-20b`, should bring a knowledge turn close to the 4.5 s best case.
+
+**Cutting it further:** stream the final answer into TTS sentence by sentence (the first audio starts after the first sentence, not the whole turn); run the verifier after the reply is spoken and update the badge when it lands; and send only the tool schemas the analyzer's intent needs.
+
+### Agent eval results
+
+`npm run eval:agent`, same model, one run: **10 of 12 turns passed**.
+
+| Failure | What happened | Verdict |
+|---|---|---|
+| "And how fast will someone reply on my plan?" | The reply was right ("within 24 hours, any day of the week", using Pro from memory), but the check `/24 hours/` failed. The model most likely wrote a non-breaking space between "24" and "hours". | **Eval bug**, fixed: the check is now `/24\s*hours/`. |
+| "My files aren't syncing to my phone." | The agent called `check_service_status`, found the live EU sync incident, and answered with only that. It never searched the troubleshooting docs, so the reply had no self-help steps and no sources. | **Real agent failure.** Once a tool returns a plausible cause, the model treats the question as answered. Fix: a prompt rule that troubleshooting answers always include the documented steps, or enforce it in code by running a search for any `troubleshooting` intent. |
+
+The slowest turns are also the account turns (45 to 61 s). In a voice product, a minute of silence is itself a failure, even when the answer is correct.
+
+### Failure analysis: retrieval
+
+The 5 worst cases from `npm run eval:retrieval`, ranked by where the right section landed, plus one case that matters more than its rank suggests:
+
+| # | Question | Retrieved first | Right section (rank, score) | Why it failed |
+|---|---|---|---|---|
+| 1 | "What do I get without paying anything?" | Plans › Free trial (0.22) | Plans › Available plans (11th, 0.18) | The Free tier is one bullet in a three-tier list, so Pro and Business dominate the chunk's embedding. The question avoids both "free" and "plan". Both scores fall below the 0.25 floor, so the agent gets nothing back and has to search again. |
+| 2 | "Can you send my reimbursement to a different card?" | Billing › Updating payment details (0.43) | Refunds › How refunds are paid (10th, 0.35) | "Different card" matches the section about changing cards. The answer ("Refunds cannot be sent to a different card") is the last sentence of a chunk mostly about timing. This is a cross-document confusion that a reranker would fix. |
+| 3 | "On what date will you take money from me again?" | Refunds › Cooling-off period (0.34) | Billing › Billing cycle (7th, 0.24) | Vocabulary gap: the document says "renew automatically on the same calendar day". The model links "take money" to refunds and charges, not to renewals. |
+| 4 | "Is there a pay-once, own-it-forever option?" | Plans › Free trial (0.39) | Plans › Discounts and special pricing (7th, 0.33) | A content problem, not a model problem. "No lifetime plan" is one sentence inside a section about nonprofit and volume discounts, so that chunk's embedding is about discounts. |
+| 5 | "How do I stop being charged going forward?" | Billing › Duplicate or unexpected charges (0.31) | Refunds › Cancelling a subscription (6th, 0.22) | The user never says "cancel", and "charged" pulls toward the sections about charges. The right section scores below the 0.25 floor. |
+| 6 | "Can I get my money back if I am not happy with the service?" | Refunds › Service outages (0.53) | Refunds › Cooling-off period (5th, 0.41) | The old document-level check counted it as a hit at rank 1. At section level, the clause that answers it lands 5th, one place outside what the agent sees. |
+
+**The pattern.** Four of the five are colloquial wording with no overlap with the document's vocabulary, where the answer is a single sentence inside a chunk about something else. The right document is always in the top 3 (doc hit@3 = 1.00). The failures happen at the level of sections and sentences.
+
+**This understates end-to-end quality.** The eval sends the raw user wording to search. In the agent, the LLM writes its own search query (usually in the documents' terms, such as "cancel subscription") and searches again when the assessment is weak. Many of these cases recover in a real turn. `eval:agent` measures that.
+
+**Fixes, cheapest first:**
+1. Put stray facts in their own sections (move "no lifetime plan" under Prices).
+2. Split list-style sections into one chunk per item (one per plan tier).
+3. Search with the analyzer's `standalone_query`, which already rewrites the question, as well as with the raw text.
+4. Hybrid BM25 plus dense retrieval with a cross-encoder reranker (fixes cases 2 and 6, where the right chunk is retrieved but ranked too low).
 
 On free tiers, add a pause between eval turns if you see rate limits: `EVAL_PAUSE_MS=8000 npm run eval:agent` (PowerShell: `$env:EVAL_PAUSE_MS=8000; npm run eval:agent`).
 

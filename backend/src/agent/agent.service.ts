@@ -4,7 +4,7 @@ import { cfg } from '../config';
 import { LlmService } from '../llm/llm.service';
 import { ChatMessage } from '../llm/llm.types';
 import { ToolRegistry } from '../tools/tool.registry';
-import { AgentStep, Analysis, Grounding, Intent, Session, Source, TranscriptTurn, TurnContext, TurnResult, Verification } from './agent.types';
+import { AgentStep, Analysis, Grounding, Intent, Session, Source, StageTimings, TranscriptTurn, TurnContext, TurnResult, Verification } from './agent.types';
 import { agentSystemPrompt, analyzerInput, analyzerPrompt, verifierInput, verifierPrompt } from './prompts';
 import { SessionStore } from './session.store';
 import { extractCitationIds, filterCitations, normalizeModelText, toSpeech } from './text';
@@ -74,19 +74,27 @@ export class AgentService {
     const steps: AgentStep[] = [];
     const text = userText.trim().slice(0, 2000);
     const ctx: TurnContext = { session, userText: text, retrieved: new Map(), searches: [] };
+    const timings: StageTimings = { analyzeMs: 0, agentLlmMs: 0, retrievalMs: 0, toolsMs: 0, verifyMs: 0, totalMs: 0, llmCalls: 0 };
 
     session.transcript.push({ id: randomUUID(), role: 'user', text, at: new Date().toISOString() });
 
     try {
       // 1. Intent recognition + query rewriting + entity memory
+      let t = Date.now();
       const analysis = await this.analyze(session, text, steps, deadline);
+      timings.analyzeMs = Date.now() - t;
+      timings.llmCalls++;
 
       // 2. Agentic tool loop
-      const { answer: rawAnswer, toolMessages } = await this.toolLoop(session, text, analysis, ctx, steps, deadline);
+      const { answer: rawAnswer, toolMessages } = await this.toolLoop(session, text, analysis, ctx, steps, deadline, timings);
       const answer = rawAnswer || FALLBACK_ANSWER;
 
       // 3. Verification and source attribution
+      t = Date.now();
       const verification = await this.verify(answer, ctx, steps, deadline);
+      timings.verifyMs = Date.now() - t;
+      // A verify step with a duration means the verifier LLM was actually called.
+      if (steps.some((st) => st.kind === 'verify' && st.ms !== undefined)) timings.llmCalls++;
       const cited = this.citedSources(answer, ctx);
       const sources = mergeSources(cited, verification ? verification.supported_source_ids.map((id) => ctx.retrieved.get(id)).filter(isSource) : []);
       const toolCalls = steps.filter((s) => s.kind === 'tool').length;
@@ -104,6 +112,7 @@ export class AgentService {
       this.remember(session, text, answer, toolMessages);
 
       const latencyMs = Date.now() - started;
+      timings.totalMs = latencyMs;
       const intent = analysis?.intent ?? 'unknown';
       const turn: TranscriptTurn = {
         id: randomUUID(),
@@ -116,13 +125,14 @@ export class AgentService {
         grounding,
         unsupportedClaims: verification?.unsupported_claims ?? [],
         latencyMs,
+        timings,
       };
       session.transcript.push(turn);
       session.updatedAt = new Date().toISOString();
       this.logger.log(
         `[${session.id.slice(0, 8)}] ${intent} | ${steps.filter((s) => s.kind === 'tool').map((s) => s.title).join(' > ') || 'no tools'} | ${grounding} | ${latencyMs} ms`,
       );
-      return { sessionId: session.id, reply, speech, sources, steps, intent, grounding, latencyMs, turn };
+      return { sessionId: session.id, reply, speech, sources, steps, intent, grounding, latencyMs, timings, turn };
     } catch (err: any) {
       // Keep the transcript consistent: a failed turn gets an error entry so a
       // reloaded page doesn't wait forever for an answer that will never come.
@@ -132,7 +142,7 @@ export class AgentService {
     }
   }
 
-  private async toolLoop(session: Session, text: string, analysis: Analysis | null, ctx: TurnContext, steps: AgentStep[], deadline: number) {
+  private async toolLoop(session: Session, text: string, analysis: Analysis | null, ctx: TurnContext, steps: AgentStep[], deadline: number, timings: StageTimings) {
     const system = agentSystemPrompt({ facts: session.facts, analysis, today: new Date().toISOString().slice(0, 10) });
     const history = this.sessions.recentHistory(session, cfg().agent.historyMessages);
     const working: ChatMessage[] = [{ role: 'user', content: text }];
@@ -148,6 +158,8 @@ export class AgentService {
         toolChoice: lastChance ? 'none' : 'auto',
         deadline,
       });
+      timings.agentLlmMs += Date.now() - t0;
+      timings.llmCalls++;
 
       if (msg.tool_calls?.length && !lastChance) {
         working.push({ role: 'assistant', content: msg.content ?? null, tool_calls: msg.tool_calls });
@@ -155,7 +167,10 @@ export class AgentService {
         for (const call of msg.tool_calls) {
           const tt = Date.now();
           const outcome = await this.tools.execute(call.function.name, call.function.arguments, ctx);
-          steps.push({ kind: 'tool', title: call.function.name, input: outcome.args, output: outcome.result, summary: outcome.summary, ok: outcome.ok, ms: Date.now() - tt });
+          const ms = Date.now() - tt;
+          if (call.function.name === 'search_knowledge_base') timings.retrievalMs += ms;
+          else timings.toolsMs += ms;
+          steps.push({ kind: 'tool', title: call.function.name, input: outcome.args, output: outcome.result, summary: outcome.summary, ok: outcome.ok, ms });
           working.push({ role: 'tool', tool_call_id: call.id, content: JSON.stringify(outcome.result) });
         }
         continue;

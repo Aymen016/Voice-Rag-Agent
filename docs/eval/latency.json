@@ -1,0 +1,466 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "at": "2026-12-01T19:07:27.071Z",
+  "rounds": 3,
+  "errors": 0,
+  "summary": {
+    "totalMs": {
+      "p50": 21251,
+      "p90": 44576,
+      "mean": 23835.7
+    },
+    "analyzeMs": {
+      "p50": 940,
+      "p90": 1214,
+      "mean": 1050.5666666666666
+    },
+    "agentLlmMs": {
+      "p50": 18782,
+      "p90": 36135,
+      "mean": 20586.533333333333
+    },
+    "retrievalMs": {
+      "p50": 18,
+      "p90": 29,
+      "mean": 49.13333333333333
+    },
+    "toolsMs": {
+      "p50": 0,
+      "p90": 30,
+      "mean": 5.833333333333333
+    },
+    "verifyMs": {
+      "p50": 715,
+      "p90": 7168,
+      "mean": 2142.0666666666666
+    }
+  },
+  "samples": [
+    {
+      "analyzeMs": 1156,
+      "agentLlmMs": 1500,
+      "retrievalMs": 1024,
+      "toolsMs": 0,
+      "verifyMs": 772,
+      "totalMs": 4457,
+      "llmCalls": 4,
+      "kind": "knowledge",
+      "say": "How long do I have to get a full refund after I pay?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 912,
+      "agentLlmMs": 25463,
+      "retrievalMs": 13,
+      "toolsMs": 0,
+      "verifyMs": 7270,
+      "totalMs": 33660,
+      "llmCalls": 4,
+      "kind": "knowledge",
+      "say": "What happens to stuff I throw away? Can I get it back?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 921,
+      "agentLlmMs": 18651,
+      "retrievalMs": 11,
+      "toolsMs": 0,
+      "verifyMs": 6803,
+      "totalMs": 26388,
+      "llmCalls": 4,
+      "kind": "knowledge",
+      "say": "Can I pay with Bitcoin?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 906,
+      "agentLlmMs": 9615,
+      "retrievalMs": 8,
+      "toolsMs": 0,
+      "verifyMs": 649,
+      "totalMs": 11182,
+      "llmCalls": 4,
+      "kind": "insufficient",
+      "say": "Do you have a student discount?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 911,
+      "agentLlmMs": 22246,
+      "retrievalMs": 0,
+      "toolsMs": 5,
+      "verifyMs": 0,
+      "totalMs": 23165,
+      "llmCalls": 3,
+      "kind": "troubleshooting",
+      "say": "My files aren't syncing to my phone. What's going on?",
+      "tools": [
+        "check_service_status"
+      ]
+    },
+    {
+      "analyzeMs": 940,
+      "agentLlmMs": 1934,
+      "retrievalMs": 0,
+      "toolsMs": 0,
+      "verifyMs": 0,
+      "totalMs": 2875,
+      "llmCalls": 2,
+      "kind": "out_of_scope",
+      "say": "What's the weather in Lahore today?",
+      "tools": []
+    },
+    {
+      "analyzeMs": 1072,
+      "agentLlmMs": 36135,
+      "retrievalMs": 27,
+      "toolsMs": 36,
+      "verifyMs": 7304,
+      "totalMs": 44576,
+      "llmCalls": 6,
+      "kind": "account",
+      "say": "This is ali at example dot com. If I cancel my Business plan now, how much would I get back?",
+      "tools": [
+        "get_customer_account",
+        "search_knowledge_base",
+        "calculate_refund"
+      ]
+    },
+    {
+      "analyzeMs": 1214,
+      "agentLlmMs": 49559,
+      "retrievalMs": 27,
+      "toolsMs": 44,
+      "verifyMs": 1661,
+      "totalMs": 52506,
+      "llmCalls": 6,
+      "kind": "account",
+      "say": "Hi, I'm sara at example dot com. I think I got charged twice for Pro this month. Can I get my money back?",
+      "tools": [
+        "get_customer_account",
+        "search_knowledge_base",
+        "calculate_refund"
+      ]
+    },
+    {
+      "analyzeMs": 599,
+      "agentLlmMs": 21397,
+      "retrievalMs": 0,
+      "toolsMs": 2,
+      "verifyMs": 0,
+      "totalMs": 21999,
+      "llmCalls": 3,
+      "kind": "follow_up",
+      "say": "Yes please, open a ticket for that.",
+      "tools": [
+        "create_support_ticket"
+      ]
+    },
+    {
+      "analyzeMs": 971,
+      "agentLlmMs": 19632,
+      "retrievalMs": 26,
+      "toolsMs": 0,
+      "verifyMs": 6029,
+      "totalMs": 26660,
+      "llmCalls": 4,
+      "kind": "follow_up",
+      "say": "And how fast will someone reply on my plan?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 746,
+      "agentLlmMs": 27804,
+      "retrievalMs": 46,
+      "toolsMs": 0,
+      "verifyMs": 1906,
+      "totalMs": 30504,
+      "llmCalls": 5,
+      "kind": "knowledge",
+      "say": "How long do I have to get a full refund after I pay?",
+      "tools": [
+        "search_knowledge_base",
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 2662,
+      "agentLlmMs": 17862,
+      "retrievalMs": 23,
+      "toolsMs": 0,
+      "verifyMs": 1036,
+      "totalMs": 21585,
+      "llmCalls": 4,
+      "kind": "knowledge",
+      "say": "What happens to stuff I throw away? Can I get it back?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 836,
+      "agentLlmMs": 22322,
+      "retrievalMs": 23,
+      "toolsMs": 0,
+      "verifyMs": 442,
+      "totalMs": 23624,
+      "llmCalls": 4,
+      "kind": "knowledge",
+      "say": "Can I pay with Bitcoin?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 393,
+      "agentLlmMs": 19543,
+      "retrievalMs": 18,
+      "toolsMs": 0,
+      "verifyMs": 712,
+      "totalMs": 20666,
+      "llmCalls": 4,
+      "kind": "insufficient",
+      "say": "Do you have a student discount?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 554,
+      "agentLlmMs": 11288,
+      "retrievalMs": 0,
+      "toolsMs": 0,
+      "verifyMs": 0,
+      "totalMs": 11843,
+      "llmCalls": 3,
+      "kind": "troubleshooting",
+      "say": "My files aren't syncing to my phone. What's going on?",
+      "tools": [
+        "check_service_status"
+      ]
+    },
+    {
+      "analyzeMs": 1470,
+      "agentLlmMs": 8021,
+      "retrievalMs": 0,
+      "toolsMs": 0,
+      "verifyMs": 0,
+      "totalMs": 9492,
+      "llmCalls": 2,
+      "kind": "out_of_scope",
+      "say": "What's the weather in Lahore today?",
+      "tools": []
+    },
+    {
+      "analyzeMs": 998,
+      "agentLlmMs": 54003,
+      "retrievalMs": 29,
+      "toolsMs": 30,
+      "verifyMs": 5912,
+      "totalMs": 60973,
+      "llmCalls": 6,
+      "kind": "account",
+      "say": "This is ali at example dot com. If I cancel my Business plan now, how much would I get back?",
+      "tools": [
+        "get_customer_account",
+        "search_knowledge_base",
+        "calculate_refund"
+      ]
+    },
+    {
+      "analyzeMs": 1102,
+      "agentLlmMs": 44225,
+      "retrievalMs": 21,
+      "toolsMs": 31,
+      "verifyMs": 7168,
+      "totalMs": 52549,
+      "llmCalls": 6,
+      "kind": "account",
+      "say": "Hi, I'm sara at example dot com. I think I got charged twice for Pro this month. Can I get my money back?",
+      "tools": [
+        "get_customer_account",
+        "search_knowledge_base",
+        "calculate_refund"
+      ]
+    },
+    {
+      "analyzeMs": 3181,
+      "agentLlmMs": 17941,
+      "retrievalMs": 0,
+      "toolsMs": 1,
+      "verifyMs": 0,
+      "totalMs": 21125,
+      "llmCalls": 3,
+      "kind": "follow_up",
+      "say": "Yes please, open a ticket for that.",
+      "tools": [
+        "create_support_ticket"
+      ]
+    },
+    {
+      "analyzeMs": 960,
+      "agentLlmMs": 19157,
+      "retrievalMs": 21,
+      "toolsMs": 0,
+      "verifyMs": 715,
+      "totalMs": 20853,
+      "llmCalls": 4,
+      "kind": "follow_up",
+      "say": "And how fast will someone reply on my plan?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 1092,
+      "agentLlmMs": 14320,
+      "retrievalMs": 20,
+      "toolsMs": 0,
+      "verifyMs": 1000,
+      "totalMs": 16433,
+      "llmCalls": 4,
+      "kind": "knowledge",
+      "say": "How long do I have to get a full refund after I pay?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 780,
+      "agentLlmMs": 18782,
+      "retrievalMs": 29,
+      "toolsMs": 0,
+      "verifyMs": 7652,
+      "totalMs": 27244,
+      "llmCalls": 4,
+      "kind": "knowledge",
+      "say": "What happens to stuff I throw away? Can I get it back?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 1161,
+      "agentLlmMs": 14688,
+      "retrievalMs": 18,
+      "toolsMs": 0,
+      "verifyMs": 297,
+      "totalMs": 16165,
+      "llmCalls": 4,
+      "kind": "knowledge",
+      "say": "Can I pay with Bitcoin?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 648,
+      "agentLlmMs": 14808,
+      "retrievalMs": 24,
+      "toolsMs": 0,
+      "verifyMs": 2027,
+      "totalMs": 17508,
+      "llmCalls": 4,
+      "kind": "insufficient",
+      "say": "Do you have a student discount?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 703,
+      "agentLlmMs": 14770,
+      "retrievalMs": 0,
+      "toolsMs": 0,
+      "verifyMs": 0,
+      "totalMs": 15474,
+      "llmCalls": 3,
+      "kind": "troubleshooting",
+      "say": "My files aren't syncing to my phone. What's going on?",
+      "tools": [
+        "check_service_status"
+      ]
+    },
+    {
+      "analyzeMs": 877,
+      "agentLlmMs": 3377,
+      "retrievalMs": 0,
+      "toolsMs": 0,
+      "verifyMs": 0,
+      "totalMs": 4255,
+      "llmCalls": 2,
+      "kind": "out_of_scope",
+      "say": "What's the weather in Lahore today?",
+      "tools": []
+    },
+    {
+      "analyzeMs": 968,
+      "agentLlmMs": 20065,
+      "retrievalMs": 27,
+      "toolsMs": 1,
+      "verifyMs": 2654,
+      "totalMs": 23717,
+      "llmCalls": 5,
+      "kind": "account",
+      "say": "This is ali at example dot com. If I cancel my Business plan now, how much would I get back?",
+      "tools": [
+        "get_customer_account",
+        "search_knowledge_base"
+      ]
+    },
+    {
+      "analyzeMs": 1012,
+      "agentLlmMs": 32203,
+      "retrievalMs": 25,
+      "toolsMs": 25,
+      "verifyMs": 614,
+      "totalMs": 33883,
+      "llmCalls": 6,
+      "kind": "account",
+      "say": "Hi, I'm sara at example dot com. I think I got charged twice for Pro this month. Can I get my money back?",
+      "tools": [
+        "get_customer_account",
+        "search_knowledge_base",
+        "calculate_refund"
+      ]
+    },
+    {
+      "analyzeMs": 977,
+      "agentLlmMs": 20274,
+      "retrievalMs": 0,
+      "toolsMs": 0,
+      "verifyMs": 0,
+      "totalMs": 21251,
+      "llmCalls": 3,
+      "kind": "follow_up",
+      "say": "Yes please, open a ticket for that.",
+      "tools": [
+        "create_support_ticket"
+      ]
+    },
+    {
+      "analyzeMs": 795,
+      "agentLlmMs": 16011,
+      "retrievalMs": 14,
+      "toolsMs": 0,
+      "verifyMs": 1639,
+      "totalMs": 18459,
+      "llmCalls": 4,
+      "kind": "follow_up",
+      "say": "And how fast will someone reply on my plan?",
+      "tools": [
+        "search_knowledge_base"
+      ]
+    }
+  ]
+}
