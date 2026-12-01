@@ -75,6 +75,8 @@ Demo accounts (mock CRM): `sara@example.com` (Pro monthly, duplicate charge), `a
 
 ## Architecture
 
+Diagram source and component table: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Decision records: [docs/adr/](docs/adr/).
+
 ![Architecture: browser voice loop, NestJS agent pipeline (analyze, tool loop, verify, output), tools with code-enforced guards, local semantic search, LLM provider](docs/architecture.svg)
 
 Numbers 1 to 8 follow one voice turn. A PNG version is in `docs/architecture.png`.
@@ -296,6 +298,18 @@ On free tiers, add a pause between eval turns if you see rate limits: `EVAL_PAUS
 - **A model name was retired:** pick any current tool-calling model from your provider's model list and set `LLM_MODEL`.
 - **Edited the docs:** the index rebuilds automatically on the next start (fingerprint changes).
 - **`npm install` fails on Linux with "Failed to download the binaries: 404" (onnxruntime-node):** the package tries to fetch a CUDA build. Skip it with `npm install --onnxruntime-node-install-cuda=skip` in `backend/`; the CPU build is all Nova needs.
+
+## Production path
+
+This is a demo with a mock CRM. This is what would change to run it for real, in rough order of importance. None of it is built here.
+
+1. **Identity.** Callers would be signed in. Account tools would take the user id from the login session, not from words in the conversation. The "caller must name the account" guard is a safety net, not authentication.
+2. **API authentication and authorization.** Put the agent and knowledge-base routes behind the same login, and scope sessions and tickets to the signed-in user.
+3. **State.** Move sessions, tickets and the CRM from memory to Postgres and Redis, so restarts do not lose conversations and several instances can run. The rate limiter moves to Redis for the same reason.
+4. **Retrieval at scale.** Replace the flat index with pgvector or Qdrant behind the existing `search(query, k)` interface, and add hybrid BM25 plus a reranker for exact terms. Measure recall on a real question set first (see `npm run eval:retrieval`).
+5. **Untrusted content.** Treat retrieved text as data if the corpus ever includes user-written content.
+6. **Observability.** Structured logs with a request id, per-turn latency and token cost, and sampled human review of answers, since the verifier is itself an LLM.
+7. **Latency.** Stream tokens into TTS sentence by sentence, and consider server-side Whisper and a neural voice for consistent quality across browsers.
 
 ## Limitations and next steps
 
