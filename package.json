@@ -8,7 +8,8 @@
     "dev": "concurrently -n api,web -c cyan,magenta \"npm --prefix backend run start:dev\" \"npm --prefix frontend run dev\"",
     "eval:retrieval": "npm --prefix backend run eval:retrieval",
     "test": "npm --prefix backend test",
-    "eval:agent": "npm --prefix backend run eval:agent"
+    "eval:agent": "npm --prefix backend run eval:agent",
+    "eval:latency": "npm --prefix backend run eval:latency"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

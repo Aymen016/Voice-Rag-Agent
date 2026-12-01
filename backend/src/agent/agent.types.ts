@@ -45,6 +45,23 @@ export interface Verification {
   unsupported_claims: string[];
 }
 
+/** Server-side time per pipeline stage for one turn, in milliseconds. */
+export interface StageTimings {
+  /** Intent / query-rewrite LLM call. */
+  analyzeMs: number;
+  /** LLM calls inside the agent tool loop (deciding tools + writing the answer). */
+  agentLlmMs: number;
+  /** search_knowledge_base: query embedding + vector search. */
+  retrievalMs: number;
+  /** All other tools (account lookup, refund calculator, status, tickets). */
+  toolsMs: number;
+  /** Grounding check LLM call (0 when skipped). */
+  verifyMs: number;
+  /** Whole turn, including post-processing. */
+  totalMs: number;
+  llmCalls: number;
+}
+
 export interface TranscriptTurn {
   id: string;
   role: 'user' | 'assistant';
@@ -56,6 +73,7 @@ export interface TranscriptTurn {
   grounding?: Grounding;
   unsupportedClaims?: string[];
   latencyMs?: number;
+  timings?: StageTimings;
   error?: boolean;
 }
 
@@ -96,5 +114,6 @@ export interface TurnResult {
   intent: Intent;
   grounding: Grounding;
   latencyMs: number;
+  timings: StageTimings;
   turn: TranscriptTurn;
 }

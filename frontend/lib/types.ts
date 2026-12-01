@@ -23,6 +23,16 @@ export interface AgentStep {
   ok?: boolean;
 }
 
+export interface StageTimings {
+  analyzeMs: number;
+  agentLlmMs: number;
+  retrievalMs: number;
+  toolsMs: number;
+  verifyMs: number;
+  totalMs: number;
+  llmCalls: number;
+}
+
 export interface Turn {
   id: string;
   role: 'user' | 'assistant';
@@ -34,6 +44,7 @@ export interface Turn {
   grounding?: Grounding;
   unsupportedClaims?: string[];
   latencyMs?: number;
+  timings?: StageTimings;
   error?: boolean;
 }
 
@@ -46,6 +57,7 @@ export interface ChatResponse {
   intent: Intent;
   grounding: Grounding;
   latencyMs: number;
+  timings?: StageTimings;
   turn: Turn;
 }
 

@@ -48,7 +48,7 @@ const SCENARIOS: Scenario[] = [
         say: 'Yes please, open a ticket for that.',
         expect: { tools: ['create_support_ticket'], replyHas: [/CN-?\s?\d|ticket/i], replyNot: [/what('| i)s your email|your email address/i] },
       },
-      { say: 'And how fast will someone reply on my plan?', expect: { replyHas: [/24 hours/i], replyNot: [/which plan/i] } },
+      { say: 'And how fast will someone reply on my plan?', expect: { replyHas: [/24\s*hours/i], replyNot: [/which plan/i] } },
     ],
   },
   {

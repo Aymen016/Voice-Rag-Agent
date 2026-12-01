@@ -55,7 +55,8 @@ export function useSpeechSynthesis() {
     setSpeaking(false);
   }, []);
 
-  const speak = useCallback((text: string, onEnd?: () => void) => {
+  /** onStart fires when the first sentence starts playing (used for latency measurement). */
+  const speak = useCallback((text: string, onEnd?: () => void, onStart?: () => void) => {
     if (!('speechSynthesis' in window) || !text.trim()) {
       onEnd?.();
       return;
@@ -76,6 +77,7 @@ export function useSpeechSynthesis() {
       const u = new SpeechSynthesisUtterance(parts[i++]);
       if (voiceRef.current) u.voice = voiceRef.current;
       u.rate = 1.04;
+      if (i === 1 && onStart) u.onstart = onStart;
       u.onend = next;
       u.onerror = next;
       window.speechSynthesis.speak(u);

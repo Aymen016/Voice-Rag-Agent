@@ -10,7 +10,8 @@
     "eval:retrieval": "ts-node --transpile-only src/scripts/eval-retrieval.ts",
     "reindex": "node -e \"require('fs').rmSync('.cache/index.json',{force:true})\" && npm run start:dev",
     "test": "ts-node --transpile-only test/agent.test.ts",
-    "eval:agent": "ts-node --transpile-only src/scripts/eval-agent.ts"
+    "eval:agent": "ts-node --transpile-only src/scripts/eval-agent.ts",
+    "eval:latency": "ts-node --transpile-only src/scripts/eval-latency.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^3.2.0",
